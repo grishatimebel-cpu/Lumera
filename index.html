@@ -9,14 +9,16 @@
     .card { max-width: 380px; width: 100%; background: #fff; padding: 28px 22px; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
     h1 { font-size: 20px; margin: 0 0 8px; }
     p { font-size: 14px; color: #666; margin: 0 0 20px; line-height: 1.4; }
-    .btn { display: block; background: #cb11ab; color: #fff; text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; font-size: 16px; }
+    .btn { display: block; background: #cb11ab; color: #fff; text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+    .btn-sec { display: block; background: #f3e5f0; color: #cb11ab; text-decoration: none; padding: 13px; border-radius: 12px; font-weight: 600; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Lumera Accessories</h1>
-    <p>Нажмите кнопку ниже, чтобы открыть каталог бренда в приложении Wildberries</p>
-    <a id="openBtn" class="btn" href="#">Открыть в приложении WB</a>
+    <p>Украшения ручной работы на Wildberries</p>
+    <a id="openBtn" class="btn" href="#">Открыть каталог в приложении WB</a>
+    <a id="webBtn" class="btn-sec" href="#">Открыть витрину бренда (.by / .ru)</a>
   </div>
   <script>
     (function () {
@@ -31,26 +33,26 @@
       var utm = utmMap[src] || { source: "instagram", medium: "social", campaign: "250027934-id-" + src };
       var query = "utm_source=" + encodeURIComponent(utm.source) + "&utm_medium=" + encodeURIComponent(utm.medium) + "&utm_campaign=" + encodeURIComponent(utm.campaign);
 
-      var brandId = "312204341";
       var brandSlug = "312204341-lumera-accessories";
-      var webUrl = "https://wildberries.ru" + brandSlug + "?" + query;
-      var iosAppUrl = "wildberries://brand/" + brandId + "?" + query;
-      var androidIntentUrl = "intent://www.wildberries.ru/brands/" + brandSlug + "?" + query + "#Intent;scheme=https;package=com.wildberries.ru;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+      var webByUrl = "https://wildberries.by" + brandSlug + "?" + query;
+      var webRuUrl = "https://wildberries.ru" + brandSlug + "?" + query;
+      var appDeepUrl = "wildberries://brands/" + brandSlug + "?" + query;
+      var androidIntentUrl = "intent://www.wildberries.by/brands/" + brandSlug + "?" + query + "#Intent;scheme=https;package=com.wildberries.ru;S.browser_fallback_url=" + encodeURIComponent(webByUrl) + ";end";
 
       var btn = document.getElementById("openBtn");
-      var ua = navigator.userAgent || "";
-      var isAndroid = /Android/i.test(ua);
-      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var webBtn = document.getElementById("webBtn");
+      webBtn.href = webByUrl;
 
-      if (isAndroid) {
+      var ua = navigator.userAgent || "";
+      if (/Android/i.test(ua)) {
         btn.href = androidIntentUrl;
         window.location.replace(androidIntentUrl);
-      } else if (isIOS) {
-        btn.href = iosAppUrl;
-        window.location.href = iosAppUrl;
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        btn.href = appDeepUrl;
+        window.location.href = appDeepUrl;
       } else {
-        btn.href = webUrl;
-        window.location.replace(webUrl);
+        btn.href = webRuUrl;
+        window.location.replace(webRuUrl);
       }
     })();
   </script>
