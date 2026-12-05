@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lumera Accessories — Wildberries</title>
   <style>
-    body { margin: 0; padding: 24px; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: sans-serif; background: #faf8f7; color: #1f1f1f; text-align: center; }
+    body { margin: 0; padding: 24px; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: -apple-system, sans-serif; background: #faf8f7; color: #1f1f1f; text-align: center; }
     .card { max-width: 380px; width: 100%; background: #fff; padding: 28px 22px; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
     h1 { font-size: 20px; margin: 0 0 8px; }
-    p { font-size: 14px; color: #666; margin: 0 0 20px; }
-    .btn { display: block; background: #cb11ab; color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; }
+    p { font-size: 14px; color: #666; margin: 0 0 20px; line-height: 1.4; }
+    .btn { display: block; background: #cb11ab; color: #fff; text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; font-size: 16px; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Lumera Accessories</h1>
-    <p>Открываем витрину бренда в приложении Wildberries...</p>
-    <a id="openBtn" class="btn" href="#">Открыть в Wildberries</a>
+    <p>Нажмите кнопку ниже, чтобы открыть каталог бренда в приложении Wildberries</p>
+    <a id="openBtn" class="btn" href="#">Открыть в приложении WB</a>
   </div>
   <script>
     (function () {
@@ -29,20 +29,27 @@
         tiktok: { source: "tiktok",    medium: "social", campaign: "250027934-id-bio_brand" }
       };
       var utm = utmMap[src] || { source: "instagram", medium: "social", campaign: "250027934-id-" + src };
-      var basePath = "www.wildberries.ru/brands/312204341-lumera-accessories";
       var query = "utm_source=" + encodeURIComponent(utm.source) + "&utm_medium=" + encodeURIComponent(utm.medium) + "&utm_campaign=" + encodeURIComponent(utm.campaign);
-      var webUrl = "https://" + basePath + "?" + query;
-      var appSchemeUrl = "wildberries://" + basePath + "?" + query;
-      var androidIntentUrl = "intent://" + basePath + "?" + query + "#Intent;scheme=https;package=com.wildberries.ru;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
 
-      document.getElementById("openBtn").href = webUrl;
+      var brandId = "312204341";
+      var brandSlug = "312204341-lumera-accessories";
+      var webUrl = "https://wildberries.ru" + brandSlug + "?" + query;
+      var iosAppUrl = "wildberries://brand/" + brandId + "?" + query;
+      var androidIntentUrl = "intent://www.wildberries.ru/brands/" + brandSlug + "?" + query + "#Intent;scheme=https;package=com.wildberries.ru;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+
+      var btn = document.getElementById("openBtn");
       var ua = navigator.userAgent || "";
-      if (/Android/i.test(ua)) {
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (isAndroid) {
+        btn.href = androidIntentUrl;
         window.location.replace(androidIntentUrl);
-      } else if (/iPhone|iPad|iPod/i.test(ua)) {
-        window.location.href = appSchemeUrl;
-        setTimeout(function () { if (!document.hidden) window.location.replace(webUrl); }, 1200);
+      } else if (isIOS) {
+        btn.href = iosAppUrl;
+        window.location.href = iosAppUrl;
       } else {
+        btn.href = webUrl;
         window.location.replace(webUrl);
       }
     })();
